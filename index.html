@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Núbia Dias | Hairstylist Premium</title>
+    <style>
+        /* Fontes: Montserrat (Leitura), Playfair Display (Títulos de Luxo), Great Vibes (Assinatura) */
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+        /* Variáveis de Cores (Rose Gold, Cobre, Bege e Off-White) */
+        :root {
+            --bg-light: #FBFBFA;
+            --bg-card: #FFFFFF;
+            --text-dark: #3A2E2A;
+            --text-muted: #7E7069;
+            --rose-primary: #B27C66; 
+            --rose-gradient: linear-gradient(135deg, #cfa28a 0%, #8b5742 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+            color: var(--text-dark);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            padding: 10px 0;
+            position: absolute;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            background: linear-gradient(to bottom, rgba(251,251,250,0.95) 0%, rgba(251,251,250,0) 100%);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            text-align: center;
+        }
+
+        /* Logo corrigida */
+        .header-logo {
+            height: 140px;
+            object-fit: contain;
+            transition: transform 0.4s ease;
+        }
+        
+        .header-logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            margin-left: 35px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            transition: color 0.4s ease;
+            padding-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: 0;
+            left: 50%;
+            background-color: var(--rose-primary);
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover {
+            color: var(--rose-primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(circle, #FFFFFF 0%, var(--bg-light) 100%);
+            position: relative;
+            padding-top: 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero h1 i {
+            color: var(--rose-primary);
+            font-style: italic;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 45px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 1px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 1;
+        }
+
+        @keyframes shine {
+            0% { left: -100%; opacity: 0; }
+            20% { left: 100%; opacity: 1; }
+            100% { left: 100%; opacity: 0; }
+        }
+
+        .btn-gold {
+            background: var(--rose-gradient);
+            color: #FFFFFF;
+            border: 1px solid var(--rose-primary);
+            box-shadow: 0 10px 20px rgba(139, 87, 66, 0.15);
+        }
+
+        .btn-gold::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg);
+            animation: shine 5s infinite cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 2;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(139, 87, 66, 0.3);
+            letter-spacing: 3px;
+            color: #FFFFFF;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-dark);
+            border: 1px solid var(--rose-primary);
+            margin-left: 15px;
+        }
+
+        .btn-outline::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 0%; height: 100%;
+            background: var(--rose-gradient);
+            transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: -1;
+        }
+
+        .btn-outline:hover {
+            color: #FFFFFF;
+            border-color: transparent;
+            letter-spacing: 3px;
+            box-shadow: 0 10px 20px rgba(139, 87, 66, 0.15);
+        }
+
+        .btn-outline:hover::before {
+            width: 100%;
+        }
+
+        @keyframes luxuryPulseLight {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.3); }
+            70% { box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25D366 0%, #1EBE5D 100%);
+            color: #FFFFFF;
+            padding: 20px 50px;
+            font-size: 1rem;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            animation: luxuryPulseLight 3s infinite;
+        }
+
+        .btn-whatsapp::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg);
+            transition: left 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 2;
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(37, 211, 102, 0.25);
+            letter-spacing: 3px;
+        }
+
+        .btn-whatsapp:hover::after {
+            left: 100%;
+        }
+
+        .section { padding: 100px 0; }
+        .section-light { background-color: var(--bg-card); border-top: 1px solid rgba(178, 124, 102, 0.1); border-bottom: 1px solid rgba(178, 124, 102, 0.1); }
+        .section-header { text-align: center; margin-bottom: 70px; }
+        .section-title { font-size: 2.8rem; margin-bottom: 15px; }
+        .section-subtitle { color: var(--rose-primary); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 4px; font-weight: 600; }
+        .divider { width: 60px; height: 1px; background: var(--rose-gradient); margin: 20px auto; }
+        .about-grid { display: flex; align-items: center; gap: 60px; }
+        .about-image { flex: 1; height: 550px; background-color: var(--bg-light); border: 1px solid rgba(178, 124, 102, 0.3); position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; transition: transform 0.6s ease; }
+        .about-image:hover { border-color: var(--rose-primary); }
+        .about-image::before { content: ''; position: absolute; top: 15px; left: 15px; right: 15px; bottom: 15px; border: 1px solid rgba(178, 124, 102, 0.2); pointer-events: none; }
+        .about-image::after { content: 'Espaço para Foto Premium da Especialista'; color: var(--rose-primary); font-family: 'Playfair Display'; font-style: italic; font-size: 1.1rem; text-align: center; padding: 20px; }
+        .about-text { flex: 1; }
+        .about-text h2 { font-size: 2.5rem; margin-bottom: 20px; }
+        .about-text p { color: var(--text-muted); margin-bottom: 20px; font-size: 1.05rem; font-weight: 400; line-height: 1.8; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .service-card { background-color: var(--bg-light); padding: 60px 40px; text-align: center; border: 1px solid rgba(178, 124, 102, 0.1); transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); position: relative; overflow: hidden; }
+        .service-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: var(--rose-gradient); transform: scaleX(0); transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+        .service-card:hover { transform: translateY(-10px); background-color: #FFFFFF; box-shadow: 0 20px 40px rgba(139, 87, 66, 0.08); border-color: rgba(178, 124, 102, 0.2); }
+        .service-card:hover::before { transform: scaleX(1); }
+        .service-icon { font-size: 2.5rem; color: var(--rose-primary); margin-bottom: 25px; transition: transform 0.5s ease; }
+        .service-card:hover .service-icon { transform: scale(1.1); }
+        .service-card h3 { font-size: 1.8rem; margin-bottom: 15px; }
+        .service-card p { color: var(--text-muted); font-size: 0.95rem; font-weight: 400; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; }
+        .product-card { text-align: center; transition: transform 0.5s ease; }
+        .product-card:hover { transform: translateY(-8px); }
+        .product-image-placeholder { width: 100%; height: 350px; background: radial-gradient(circle, #FFFFFF 0%, var(--bg-light) 100%); border: 1px solid rgba(178, 124, 102, 0.15); margin-bottom: 25px; display: flex; align-items: center; justify-content: center; color: var(--rose-primary); font-family: 'Playfair Display'; font-style: italic; transition: border-color 0.4s ease, box-shadow 0.4s ease; }
+        .product-card:hover .product-image-placeholder { border-color: var(--rose-primary); box-shadow: 0 10px 25px rgba(139, 87, 66, 0.1); }
+        .product-card h4 { font-size: 1.3rem; margin-bottom: 10px; }
+        .product-card p { color: var(--text-muted); font-size: 0.9rem; font-weight: 400; }
+        .contact { text-align: center; padding: 130px 0; background: radial-gradient(circle, #FFFFFF 0%, var(--bg-light) 100%); }
+        .contact h2 { font-size: 3.2rem; margin-bottom: 20px; }
+        .contact p { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 50px; max-width: 600px; margin-left: auto; margin-right: auto; font-weight: 400; }
+        footer { background-color: var(--bg-card); padding: 60px 0 30px 0; text-align: center; border-top: 1px solid rgba(178, 124, 102, 0.15); }
+        
+        .footer-logo {
+            height: 60px;
+            margin-bottom: 20px;
+        }
+
+        .social-links { margin-bottom: 30px; }
+        .social-links a { color: var(--text-dark); text-decoration: none; margin: 0 15px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; transition: color 0.4s ease; font-weight: 600; }
+        .social-links a:hover { color: var(--rose-primary); }
+        .copyright { color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; }
+
+        @media (max-width: 900px) {
+            .about-grid { flex-direction: column; }
+            .hero h1 { font-size: 2.8rem; }
+            .nav-links { display: none; }
+            .btn-outline { display: block; margin: 20px auto 0 auto; width: fit-content; }
+            .btn { padding: 16px 30px; }
+            .header-logo { height: 100px; }
+        }
+    
+.whatsapp-float{
+    position:fixed;right:20px;bottom:20px;width:65px;height:65px;border-radius:50%;
+    background:#25D366;color:#fff;display:flex;justify-content:center;align-items:center;
+    font-size:30px;text-decoration:none;z-index:9999;
+    box-shadow:0 10px 25px rgba(0,0,0,.25);animation:pulseWhatsapp 2s infinite;
+}
+@keyframes pulseWhatsapp{
+0%{transform:scale(1);box-shadow:0 0 0 0 rgba(37,211,102,.7);}
+70%{transform:scale(1.05);box-shadow:0 0 0 20px rgba(37,211,102,0);}
+100%{transform:scale(1);}
+}
+.hidden{opacity:0;transform:translateY(40px);transition:all .8s ease;}
+.show{opacity:1;transform:translateY(0);}
+@media (max-width:768px){
+.hero{min-height:auto;padding:180px 20px 100px;}
+.hero h1{font-size:2.2rem;line-height:1.2;}
+.hero p{font-size:1rem;}
+.btn{width:100%;max-width:320px;margin:10px auto;display:block;}
+.btn-outline{margin-left:auto;}
+.section{padding:70px 0;}
+.section-title{font-size:2rem;}
+.about-image{height:350px;}
+.service-card{padding:40px 25px;}
+.contact h2{font-size:2rem;}
+}
+
+</style>
+</head>
+<body>
+
+    <header>
+        <div class="container navbar">
+            <div class="logo-container">
+                <a href="#">
+                    <img src="https://i.ibb.co/DHnPhq8j/Logo-removebg-preview.png" alt="Núbia Dias Hairstylist Logo" class="header-logo">
+                </a>
+            </div>
+            <nav class="nav-links">
+                <a href="#sobre">A Especialista</a>
+                <a href="#servicos">Serviços</a>
+                <a href="#produtos">Produtos</a>
+                <a href="#contato">Agendamento</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="section-subtitle" style="margin-bottom: 20px;">A Arte da Transformação Capilar</div>
+                <h1>Exclusividade, Luxo e a <i>Sua Melhor</i> Versão.</h1>
+                <p>Descubra a perfeição de um Mega Hair imperceptível e cortes visagistas que refletem o seu poder. Uma experiência premium desenhada sob medida para realçar a sua beleza natural.</p>
+                <div style="margin-top: 40px;">
+                    <a href="#contato" class="btn btn-gold">Agendar Avaliação</a>
+                    <a href="#servicos" class="btn btn-outline">Conhecer Serviços</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre" class="section section-light">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image"></div>
+                <div class="about-text">
+                    <div class="section-subtitle">A Essência do Luxo</div>
+                    <h2>Quem é Núbia Dias</h2>
+                    <div class="divider" style="margin: 25px 0 25px 0; margin-left: 0;"></div>
+                    <p>Com um olhar clínico e uma paixão inabalável pela estética capilar, Núbia Dias transformou o conceito de alongamento no Brasil. Acreditamos que o luxo não reside apenas no resultado final, mas no cuidado, na técnica meticulosa e na saúde absoluta dos fios naturais.</p>
+                    <p>Inspirado na elegância atemporal, nosso estúdio oferece um refúgio para mulheres que não aceitam nada menos que a perfeição. Cada corte, cada mecha aplicada é uma obra de arte personalizada baseada na arquitetura do seu rosto.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicos" class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-subtitle">Exclusividade em Cada Detalhe</div>
+                <h2 class="section-title">Nossos Serviços</h2>
+                <div class="divider"></div>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">✦</div>
+                    <h3>Mega Hair Premium</h3>
+                    <p>Técnicas invisíveis de alta aderência. Fios humanos rigorosamente selecionados para garantir um acabamento natural, preservando a leveza e a integridade do seu couro cabeludo.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">✂</div>
+                    <h3>Corte & Visagismo</h3>
+                    <p>Design arquitetônico dos fios. Um estudo completo do seu formato de rosto para desenhar um corte que realce seus traços fortes e traga sofisticação à sua imagem pessoal.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">✨</div>
+                    <h3>Tratamento Exclusivo</h3>
+                    <p>Protocolos de saúde capilar com ativos de luxo. Preparação e revitalização dos fios antes e depois do alongamento para garantir um brilho duradouro e espelhado.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="produtos" class="section section-light">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-subtitle">O Luxo Continua em Casa</div>
+                <h2 class="section-title">Linha de Produtos</h2>
+                <div class="divider"></div>
+                <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto; font-weight: 400;">Desenvolvemos uma linha exclusiva com fórmulas premium para manter a excelência do salão na sua rotina diária, protegendo a cor e a textura dos fios.</p>
+            </div>
+
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image-placeholder">Frasco Clean e Rose</div>
+                    <h4>Sérum Elixir Iluminador</h4>
+                    <p>Proteção térmica absoluta e brilho intenso.</p>
+                </div>
+                <div class="product-card">
+                    <div class="product-image-placeholder">Pote Premium</div>
+                    <h4>Máscara Reconstrutora</h4>
+                    <p>Reconstrução profunda para fios alongados.</p>
+                </div>
+                <div class="product-card">
+                    <div class="product-image-placeholder">Frasco Elegante</div>
+                    <h4>Shampoo Purificante</h4>
+                    <p>Limpeza gentil que protege as junções do Mega Hair.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato" class="contact">
+        <div class="container">
+            <h2>Sua Transformação Começa Aqui</h2>
+            <p>Atendimento exclusivo mediante agendamento. Clique no botão abaixo para falar com nossa equipe de concierge e reservar o seu horário.</p>
+            <a href="https://wa.me/5531999050099?text=Ol%C3%A1%20N%C3%BAbia!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" class="btn btn-whatsapp">
+                ✦ Falar com a Equipe no WhatsApp ✦
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <img src="https://i.ibb.co/DHnPhq8j/Logo-removebg-preview.png" alt="Núbia Dias" class="footer-logo">
+            <div class="social-links">
+                <a href="#">Instagram</a>
+                <a href="#">TikTok</a>
+                <a href="#">Facebook</a>
+            </div>
+            <p class="copyright">&copy; 2026 Núbia Dias Hairstylist. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+
+<a href="https://wa.me/5531999050099?text=Olá%20Núbia!%20Gostaria%20de%20agendar%20uma%20avaliação." class="whatsapp-float" target="_blank">💬</a>
+<script>
+const observer = new IntersectionObserver((entries)=>{
+entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('show');}});
+});
+document.querySelectorAll('.service-card,.product-card,.about-text,.about-image').forEach(el=>{
+el.classList.add('hidden');observer.observe(el);
+});
+</script>
+
+</body>
+</html>
